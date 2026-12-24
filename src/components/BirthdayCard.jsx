@@ -2,7 +2,7 @@
 import { Sparkles } from "lucide-react";
 import Celebration from "./Celebration";
 
-export default function BirthdayCard({ wish }) {
+export default function BirthdayCard({ wish,cardRef }) {
   const recipient = wish?.recipient || "Someone special";
 
   const sender = wish?.sender || "With love";
@@ -12,7 +12,7 @@ export default function BirthdayCard({ wish }) {
     "Wishing you a day as wonderful, bright, and one-of-a-kind as you are.";
 
   return (
-    <article className={`birthday-card ${wish?.style || "midnight"}`}>
+    <article ref={cardRef} className={`birthday-card ${wish?.style || "midnight"}`}>
         <Celebration />
       <div className="card-grain" />
 

@@ -18,7 +18,7 @@ const sampleWish = {
 export default function App() {
   const [musicOn, setMusicOn] = useState(false);
   const musicRef = useRef(null);
-
+const cardRef=useRef(null);
   // Sample preview data.
   // Replace with your own state and form logic.
   const [wish,setWish] = useState(sampleWish);
@@ -103,8 +103,8 @@ setWish(data);
               </span>
             </div>
 
-            <BirthdayCard wish={wish} />
-            <ShareWish wish={sampleWish} />
+            <BirthdayCard wish={wish} cardRef={cardRef}/>
+            <ShareWish wish={sampleWish} cardRef={cardRef}/>
             <div className="preview-hint">
               <span className="hint-sparkle">✦</span>
               Your greeting will come to life right here.

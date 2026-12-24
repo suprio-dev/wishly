@@ -4,13 +4,14 @@ import {
   Copy,
   Check,
   MessageCircle,
+  Download,
   Share2,
-  ExternalLink
 } from "lucide-react";
+import { toPng } from "html-to-image";
 
-function ShareWish({ wish }) {
+function ShareWish({ wish, cardRef }) {
   const [copied, setCopied] = useState(false);
-  const [shareLink, setShareLink] = useState("");
+  const [downloading, setDownloading] = useState(false);
 
   if (!wish) return null;
 
@@ -22,12 +23,31 @@ function ShareWish({ wish }) {
     return `${window.location.origin}${window.location.pathname}#wish=${encodedWish}`;
   };
 
-  const handleCopy = async () => {
-    const link = createWishLink();
-    setShareLink(link);
+  const handleDownload = async () => {
+    if (!cardRef?.current) return;
 
     try {
-      await navigator.clipboard.writeText(link);
+      setDownloading(true);
+
+      const dataUrl = await toPng(cardRef.current, {
+        pixelRatio: 2,
+        cacheBust: true,
+      });
+
+      const link = document.createElement("a");
+      link.download = "wishly-birthday-card.png";
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      console.error("Image download failed:", error);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(createWishLink());
       setCopied(true);
 
       setTimeout(() => setCopied(false), 2000);
@@ -37,10 +57,11 @@ function ShareWish({ wish }) {
   };
 
   const handleWhatsApp = () => {
-    const link = createWishLink();
-    setShareLink(link);
+    const message = `🎂 A little birthday magic from Wishly!
 
-    const message = `🎂 A Special Birthday Surprise!\n\n${wish.message}\n\nWith love, ${wish.sender}\n\nOpen your birthday card:\n${link}`;
+Create your own beautiful birthday surprise.
+
+${window.location.origin}`;
 
     window.open(
       `https://wa.me/?text=${encodeURIComponent(message)}`,
@@ -51,7 +72,6 @@ function ShareWish({ wish }) {
 
   return (
     <section className="share-section">
-
       <div className="share-icon">
         <Share2 size={24} />
       </div>
@@ -59,18 +79,18 @@ function ShareWish({ wish }) {
       <h2>Spread the Birthday Magic ✨</h2>
 
       <p>
-        Your birthday surprise is ready!
-        Share this special moment with someone you love.
+        Save your beautiful birthday card or share Wishly
+        with your loved ones.
       </p>
 
       <div className="share-buttons">
-
         <button
           className="copy-btn"
-          onClick={handleCopy}
+          onClick={handleDownload}
+          disabled={downloading}
         >
-          {copied ? <Check size={18} /> : <Copy size={18} />}
-          {copied ? "Link Copied!" : "Copy Wish Link"}
+          <Download size={18} />
+          {downloading ? "Downloading..." : "Download Card"}
         </button>
 
         <button
@@ -78,41 +98,17 @@ function ShareWish({ wish }) {
           onClick={handleWhatsApp}
         >
           <MessageCircle size={18} />
-          Share on WhatsApp
+          Share Wishly on WhatsApp
         </button>
 
+        <button
+          className="link-copy"
+          onClick={handleCopy}
+        >
+          {copied ? <Check size={18} /> : <Copy size={18} />}
+          {copied ? "Link Copied!" : "Copy App Link"}
+        </button>
       </div>
-
-      {shareLink && (
-        <div className="generated-link">
-
-          <div className="link-heading">
-            <Check size={16} />
-            <span>Your birthday link is ready!</span>
-          </div>
-
-          <a
-            href={shareLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="wish-link"
-            title={shareLink}
-          >
-            <span>{shareLink}</span>
-            <ExternalLink size={16} />
-          </a>
-
-          <button
-            className="link-copy"
-            onClick={handleCopy}
-          >
-            <Copy size={14} />
-            Copy link
-          </button>
-
-        </div>
-      )}
-
     </section>
   );
 }
