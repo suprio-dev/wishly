@@ -1,16 +1,144 @@
-# React + Vite
+# 🎂 Wishly — Make Their Day Magical
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A beautiful and interactive birthday greeting app built with React. Create personalized birthday cards, celebrate with animations, and share a little happiness with the people who matter.
 
-Currently, two official plugins are available:
+🌐 **Live Demo:** https://wishly-birthday-surprise.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🎁 **Personalized Birthday Cards** — Create custom birthday wishes with recipient name, sender name, and a personal message.
+- 🎨 **Multiple Card Themes** — Choose from Midnight, Rose, and Gold styles.
+- 🎉 **Celebration Effects** — Enjoy animated confetti, floating balloons, and glowing sparkles.
+- 🎵 **Birthday Background Music** — Add a festive touch with birthday music.
+- 📸 **Download Birthday Cards** — Save your personalized birthday card as an image.
+- 💬 **WhatsApp Sharing** — Share Wishly with friends and family.
+- 📋 **Copy App Link** — Easily copy the Wishly website link.
+- 📱 **Responsive Design** — Enjoy the experience across desktop, tablet, and mobile devices.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Technology | Purpose |
+|---|---|
+| React | UI development |
+| JavaScript | Application logic |
+| Vite | Development and build tool |
+| CSS3 | Styling and animations |
+| Lucide React | Icons |
+| html-to-image | Birthday card image export |
+| Vercel | Deployment |
+
+## 🚀 Getting Started
+
+Follow these steps to run Wishly locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/wishly.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd wishly
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided by Vite in your browser.
+
+## 📁 Project Structure
+
+```text
+wishly/
+├── public/
+│   ├── audio/
+│   └── favicon/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── WishForm.jsx
+│   │   ├── BirthdayCard.jsx
+│   │   ├── Celebration.jsx
+│   │   ├── ShareWish.jsx
+│   │   └── Footer.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── package-lock.json
+```
+
+## 💡 How It Works
+
+1. Enter the recipient's name and your name.
+2. Write a personalized birthday message.
+3. Choose your favourite card theme.
+4. Generate your birthday card and enjoy the celebration.
+5. Download your card or share Wishly with others.
+
+## 🌍 Live Application
+
+Try Wishly and create your own birthday surprise:
+
+👉 https://wishly-birthday-surprise.vercel.app
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+1. Fork the repository.
+2. Create a new branch:
+
+   ```bash
+   git checkout -b feature/your-feature
+   ```
+
+3. Commit your changes:
+
+   ```bash
+   git commit -m "Add: your feature"
+   ```
+
+4. Push your branch:
+
+   ```bash
+   git push origin feature/your-feature
+   ```
+
+5. Open a Pull Request.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+You are free to use, modify, distribute, and contribute to this project under the terms of the MIT License.
+
+---
+
+<p align="center">
+  Made with ❤️ and React.
+  <br />
+  <strong>Wishly — A little code, a lot of happiness. ✨</strong>
+</p>
