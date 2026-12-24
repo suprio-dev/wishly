@@ -8,7 +8,7 @@ import BirthdayCard from "./components/BirthdayCard";
 import Footer from "./components/Footer";
 
 const sampleWish = {
-  recipient: "Alex",
+  recipient: "Dear Friend",
   sender: "Your favourite human",
   message:
     "Hope your day is filled with big laughs, tiny surprises, and all the good things you deserve.",
