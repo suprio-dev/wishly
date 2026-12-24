@@ -2,7 +2,7 @@
 
 A beautiful and interactive birthday greeting app built with React. Create personalized birthday cards, celebrate with animations, and share a little happiness with the people who matter.
 
-🌐 **Live Demo:** https://wishly-birthday-surprise.vercel.app
+🌐 **Live Demo:** [Wishly](https://wishly-birthday-surprise.vercel.app)
 
 ---
 
