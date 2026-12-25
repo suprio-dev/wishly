@@ -5,7 +5,7 @@ import Celebration from "./Celebration";
 export default function BirthdayCard({ wish,cardRef }) {
   const recipient = wish?.recipient || "Someone special";
 
-  const sender = wish?.sender || "With love";
+  const sender = wish?.sender || "Your favourite human";
 
   const message =
     wish?.message ||
