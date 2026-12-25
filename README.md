@@ -8,7 +8,8 @@ A beautiful and interactive birthday greeting app built with React. Create perso
 
 ## ✨ Features
 
-- 🎁 **Personalized Birthday Cards** — Create custom birthday wishes with recipient name, sender name, and a personal message.
+- 🎁 **Interactive Surprise Box** — Open the surprise box to unlock the birthday experience.
+- 💝 **Personalized Birthday Cards** — Create custom birthday wishes with recipient name, sender name, and a personal message.
 - 🎨 **Multiple Card Themes** — Choose from Midnight, Rose, and Gold styles.
 - 🎉 **Celebration Effects** — Enjoy animated confetti, floating balloons, and glowing sparkles.
 - 🎵 **Birthday Background Music** — Add a festive touch with birthday music.
@@ -72,7 +73,10 @@ Follow these steps to run Wishly locally.
 wishly/
 ├── public/
 │   ├── audio/
+│   │   └── birthday-music.mp3
 │   └── favicon/
+│       └── favicon.ico
+│
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx
@@ -81,28 +85,31 @@ wishly/
 │   │   ├── BirthdayCard.jsx
 │   │   ├── Celebration.jsx
 │   │   ├── ShareWish.jsx
-│   │   └── Footer.jsx
+│   │   ├── Footer.jsx
+│   │   ├── SurpriseBox.jsx
+│   │   └── CreateGift.jsx
+│   │
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+│
 ├── index.html
 ├── package.json
-└── package-lock.json
+├── package-lock.json
+├── eslint.config.js
+├── vercel.json
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ## 💡 How It Works
 
-1. Enter the recipient's name and your name.
-2. Write a personalized birthday message.
-3. Choose your favourite card theme.
-4. Generate your birthday card and enjoy the celebration.
-5. Download your card or share Wishly with others.
-
-## 🌍 Live Application
-
-Try Wishly and create your own birthday surprise:
-
-👉 https://wishly-birthday-surprise.vercel.app
+1. Click the surprise box to unlock the birthday experience.
+2. Enter the recipient's name and your name.
+3. Write a personalized birthday message and choose your favourite card theme.
+4. Create your birthday card and enjoy the celebration.
+5. Download your birthday card or share Wishly with others. ❤️
 
 ## 🤝 Contributing
 
