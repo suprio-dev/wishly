@@ -1,6 +1,5 @@
 import { Gift, Heart, MessageCircle, UserRound } from "lucide-react";
-import { useEffect } from "react";
-import { useRef } from "react";
+
 import { useState } from "react";
 
 export default function WishForm({ getFormData }) {
@@ -10,8 +9,6 @@ export default function WishForm({ getFormData }) {
     message: "",
     style: "midnight",
   });
-
-  const inputRef = useRef(null);
 
   function handleInput(e) {
     const { name, value } = e.target;
@@ -25,10 +22,6 @@ export default function WishForm({ getFormData }) {
     }));
   }
 
-  useEffect(() => {
-    inputRef.current.focus();
-  }, []);
-
   getFormData(form);
   return (
     <form
@@ -36,10 +29,9 @@ export default function WishForm({ getFormData }) {
       onSubmit={(e) => {
         e.preventDefault();
         setForm({
-          recipient: "Someone special",
-          sender: "Your favourite human",
-          message:
-            "Hope your day is filled with big laughs, tiny surprises, and all the good things you deserve.",
+          recipient: "",
+          sender: "",
+          message: "",
           style: "midnight",
         });
       }}
@@ -54,7 +46,7 @@ export default function WishForm({ getFormData }) {
 
           <input
             id="recipient"
-            ref={inputRef}
+            value={form.recipient}
             onChange={handleInput}
             name="recipient"
             type="text"
@@ -73,6 +65,7 @@ export default function WishForm({ getFormData }) {
 
           <input
             id="sender"
+            value={form.sender}
             name="sender"
             type="text"
             onChange={handleInput}
@@ -91,6 +84,7 @@ export default function WishForm({ getFormData }) {
 
           <textarea
             id="message"
+            value={form.message}
             name="message"
             rows="3"
             onChange={handleInput}
